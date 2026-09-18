@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de tareas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body>
+    <!-- Contenido de la página -->
+    <div class="container mt-4">
+        <h1 class="mb-4">Lista de tareas</h1>
+
+        <ul id="listaTareas" class="list-group mb-3">
+            <li id="tarea1" class="list-group-item">Comprar ingredientes</li>
+            <li id="tarea2" class="list-group-item">Preparar el menú del día</li>
+            <li id="tarea3" class="list-group-item">Limpiar el comedor</li>
+        </ul>
+
+        <button id="btnEliminarPrimero" class="btn btn-danger mb-4" type="button">Eliminar primera tarea</button>
+
+        <div class="input-group mb-4">
+            <input type="text" id="inputNuevaTarea" class="form-control" placeholder="Nueva tarea">
+            <button id="btnAgregarTarea" class="btn btn-primary" type="button">Agregar tarea</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script>
+        const listaTareas = document.getElementById("listaTareas");
+        const btnEliminarPrimero = document.getElementById("btnEliminarPrimero");
+        const inputNuevaTarea = document.getElementById("inputNuevaTarea");
+        const btnAgregarTarea = document.getElementById("btnAgregarTarea");
+
+        btnEliminarPrimero.addEventListener("click", () => {
+            const primeraTarea = listaTareas.querySelector("li");
+
+            if (primeraTarea) {
+                primeraTarea.remove();
+            }else{
+                alert("No hay tareas para eliminar.");
+            }
+        });
+
+        btnAgregarTarea.addEventListener("click", () => {
+            const texto = inputNuevaTarea.value.trim();
+
+            if (texto === "") {
+                alert("Por favor, ingresa una tarea antes de agregarla.");
+                return;
+            }
+
+            const nuevaTarea = document.createElement("li");
+            nuevaTarea.classList.add("list-group-item");
+            nuevaTarea.textContent = texto;
+
+            listaTareas.appendChild(nuevaTarea);
+
+            inputNuevaTarea.value = "";
+        });
+    </script>
+</body>
+
+</html>
