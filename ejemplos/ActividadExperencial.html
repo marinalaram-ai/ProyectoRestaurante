@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad Experencial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body>
+    <!--
+        Flujo de interacción:
+        1. click en "Agregar" de una card -> se invoca agregarProducto()
+        2. el producto se inserta en la lista del carrito resaltado en verde y se actualizan contador/total
+        3. click en "Eliminar" de una card -> se invoca eliminarProducto()
+        4. el último producto añadido se resalta en rojo y desaparece de la lista, contador/total se actualizan
+        5. en cada acción aparece un mensaje de Bootstrap (verde = agregado, rojo = eliminado)
+    -->
+    <div class="container mt-4">
+        <h1 class="mb-4">Menú</h1>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-5">
+            <div class="col">
+                <div class="card producto" data-nombre="Bruschetta Italiana" data-precio="120">
+                    <img src="../imagenes/italian-bruschetta.jpg" class="card-img-top" alt="Bruschetta Italiana">
+                    <div class="card-body">
+                        <h5 class="card-title">Bruschetta Italiana</h5>
+                        <p class="card-text">$120</p>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-success btnAgregar">Agregar</button>
+                            <button type="button" class="btn btn-danger btnEliminar">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card producto" data-nombre="Ensalada Caprese" data-precio="95">
+                    <img src="../imagenes/italian-bruschetta.jpg" class="card-img-top" alt="Ensalada Caprese">
+                    <div class="card-body">
+                        <h5 class="card-title">Ensalada Caprese</h5>
+                        <p class="card-text">$95</p>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-success btnAgregar">Agregar</button>
+                            <button type="button" class="btn btn-danger btnEliminar">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card producto" data-nombre="Pasta Alfredo" data-precio="150">
+                    <img src="../imagenes/italian-bruschetta.jpg" class="card-img-top" alt="Pasta Alfredo">
+                    <div class="card-body">
+                        <h5 class="card-title">Pasta Alfredo</h5>
+                        <p class="card-text">$150</p>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-success btnAgregar">Agregar</button>
+                            <button type="button" class="btn btn-danger btnEliminar">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card producto" data-nombre="Pizza Margarita" data-precio="180">
+                    <img src="../imagenes/italian-bruschetta.jpg" class="card-img-top" alt="Pizza Margarita">
+                    <div class="card-body">
+                        <h5 class="card-title">Pizza Margarita</h5>
+                        <p class="card-text">$180</p>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-success btnAgregar">Agregar</button>
+                            <button type="button" class="btn btn-danger btnEliminar">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card producto" data-nombre="Tiramisú" data-precio="80">
+                    <img src="../imagenes/italian-bruschetta.jpg" class="card-img-top" alt="Tiramisú">
+                    <div class="card-body">
+                        <h5 class="card-title">Tiramisú</h5>
+                        <p class="card-text">$80</p>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-success btnAgregar">Agregar</button>
+                            <button type="button" class="btn btn-danger btnEliminar">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title d-flex justify-content-between align-items-center">
+                    Carrito
+                    <span id="contadorCarrito" class="badge bg-primary rounded-pill">0</span>
+                </h5>
+                <div id="mensajeCarrito"></div>
+                <ul id="listaCarrito" class="list-group list-group-flush mb-3"></ul>
+                <p class="fw-bold mb-0">Total: $<span id="totalCarrito">0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script>
+        const listaCarrito = document.getElementById("listaCarrito");
+        const contadorCarrito = document.getElementById("contadorCarrito");
+        const totalCarrito = document.getElementById("totalCarrito");
+        const mensajeCarrito = document.getElementById("mensajeCarrito");
+
+        let contador = 0;
+        let total = 0;
+
+        function actualizarResumen() {
+            contadorCarrito.textContent = contador;
+            totalCarrito.textContent = total;
+        }
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeCarrito.innerHTML = `<div class="alert alert-${tipo} py-2 mb-3">${texto}</div>`;
+        }
+
+        function agregarProducto(nombre, precio) {
+            contador++;
+            total += precio;
+            actualizarResumen();
+
+            const item = document.createElement("li");
+            item.classList.add("list-group-item", "list-group-item-success");
+            item.dataset.nombre = nombre;
+            item.dataset.precio = precio;
+            item.textContent = `${nombre} - $${precio}`;
+            listaCarrito.appendChild(item);
+
+            mostrarMensaje(`"${nombre}" agregado al carrito.`, "success");
+
+            setTimeout(() => {
+                item.classList.remove("list-group-item-success");
+            }, 600);
+        }
+
+        function eliminarProducto() {
+            const ultimoItem = listaCarrito.lastElementChild;
+
+            if (!ultimoItem) {
+                mostrarMensaje("No hay productos en el carrito.", "danger");
+                return;
+            }
+
+            const nombre = ultimoItem.dataset.nombre;
+            const precio = Number(ultimoItem.dataset.precio);
+
+            contador--;
+            total -= precio;
+            actualizarResumen();
+
+            ultimoItem.classList.add("list-group-item-danger");
+            mostrarMensaje(`"${nombre}" eliminado del carrito.`, "danger");
+
+            setTimeout(() => {
+                ultimoItem.remove();
+            }, 400);
+        }
+
+        document.querySelectorAll(".producto").forEach((card) => {
+            const nombre = card.dataset.nombre;
+            const precio = Number(card.dataset.precio);
+            const btnAgregar = card.querySelector(".btnAgregar");
+            const btnEliminar = card.querySelector(".btnEliminar");
+
+            btnAgregar.addEventListener("click", () => {
+                agregarProducto(nombre, precio);
+
+                card.classList.add("border", "border-success", "shadow");
+                setTimeout(() => {
+                    card.classList.remove("border", "border-success", "shadow");
+                }, 600);
+            });
+
+            btnEliminar.addEventListener("click", () => {
+                eliminarProducto();
+
+                card.classList.add("border", "border-danger", "shadow");
+                setTimeout(() => {
+                    card.classList.remove("border", "border-danger", "shadow");
+                }, 600);
+            });
+        });
+    </script>
+</body>
+
+</html>
